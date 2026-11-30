@@ -126,6 +126,23 @@ type OnboardingState = {
 
 const onboardingStorageKey = 'onboarding-employees'
 
+function createSampleHires(today: Date): Onboarding[] {
+  function dateAfter(days: number) {
+    const date = new Date(today)
+    date.setDate(date.getDate() + days)
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+    return `${date.getFullYear()}-${month}-${day}`
+  }
+
+  const details = { office: 'Austin', manager: '', ticketSubmitted: false }
+  return [
+    { ...details, id: 'demo-morgan-lee', name: 'Morgan Lee (sample)', role: 'attorney', startDate: dateAfter(10), technician: 'Avery Brooks' },
+    { ...details, id: 'demo-jamie-chen', name: 'Jamie Chen (sample)', role: 'intake', startDate: dateAfter(-7), technician: 'Jordan Patel' },
+    { ...details, id: 'demo-riley-morgan', name: 'Riley Morgan (sample)', role: 'marketing', startDate: '', technician: '' },
+  ]
+}
+
 function loadOnboardings(): OnboardingState {
   const empty = { records: [], activeId: '' }
   try {
@@ -176,7 +193,7 @@ function Dashboard({ records, onOpen }: { records: Onboarding[]; onOpen: (id: st
     .sort((a, b) => (a.start?.getTime() ?? Infinity) - (b.start?.getTime() ?? Infinity))
 
   if (hires.length === 0) {
-    return <p className="checklist">No hires yet. Select New onboarding to add your first hire.</p>
+    return <p className="checklist">No hires yet. Select New onboarding to add a hire or Load sample hires to try the dashboard.</p>
   }
 
   return (
@@ -457,6 +474,18 @@ export default function App() {
     setShowChecklist(true)
   }
 
+  function loadSampleHires() {
+    const samples = createSampleHires(new Date())
+    setOnboardings((current) => ({
+      ...current,
+      records: [...current.records, ...samples.filter(({ id }) =>
+        !current.records.some((record) => record.id === id),
+      )],
+    }))
+  }
+
+  const samplesLoaded = records.some(({ id }) => id === 'demo-morgan-lee')
+
   const startDate = parseLocalDate(employee?.startDate)
 
   return (
@@ -486,6 +515,9 @@ export default function App() {
               setFormError('')
               setFormMode(formMode === 'new' ? null : 'new')
             }}>New onboarding</button>
+            <button type="button" className="secondary" onClick={loadSampleHires} disabled={samplesLoaded}>
+              {samplesLoaded ? 'Sample hires loaded' : 'Load sample hires'}
+            </button>
             <button type="button" className="secondary" onClick={() => openChecklist('')}>
               Open sample checklist
             </button>

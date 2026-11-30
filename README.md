@@ -25,7 +25,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Choose **Open sample checklist** to explore the workflow before creating a hire.
+Open the local URL printed by Vite. On the dashboard, choose **Load sample hires** to add three fictional hires with an upcoming start, a past start, and no start date. Open any of their checklists to try the workflow. The samples are saved in your browser alongside any hires you create.
 
 ## Project commands
 
