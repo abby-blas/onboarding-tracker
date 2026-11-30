@@ -1,32 +1,41 @@
-# React + TypeScript + Vite
+﻿# IT Onboarding Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React, TypeScript, and Vite portfolio project for tracking IT provisioning before a new hire’s first day. Create an onboarding record, choose a role template, and follow the checklist from account setup through handover.
 
-Currently, two official plugins are available:
+[Open the tracker on Netlify](https://onboarding-tracker-w1xy.netlify.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## How it works
 
-## React Compiler
+1. From the **Onboarding Dashboard**, select **New onboarding**. Enter a fictional hire’s name, choose a role, and add a start date or assigned technician if available.
+2. Open the checklist and select **Ready** to see tasks you can work on. **Blocked** shows what each task is waiting for. **Resolved** includes completed tasks and tasks marked not applicable.
+3. Return to the dashboard to see updated progress and blocked-task counts. Open the checklist again to edit employee details or undo a task.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The dashboard sorts hires by start date and puts undated hires last. Provisioning is due two business days before the start date, skipping Saturdays and Sundays. A Monday start has a Thursday deadline. **Due today** and **Overdue** appear only while work remains.
 
-## Expanding the Oxlint configuration
+Available templates are **Admin, Attorney, CFO, Intake, Marketing, and Paralegal**. Each hire has a separate checklist. Templates cover role-specific access, hardware, pre-handover checks, and IT sign-offs.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+Employee records and checklist progress are stored in the current browser using `localStorage`. The localhost and Netlify versions each have their own saved records. Use fictional employee data when trying the portfolio demo.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Run locally
+
+Install Node.js and npm, then run these commands from the project folder.
+
+```sh
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open the local URL printed by Vite. Choose **Open sample checklist** to explore the workflow before creating a hire.
+
+## Project commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the Vite development server |
+| `npm run lint` | Checks the code with Oxlint |
+| `npm run build` | Type-checks the project and builds it into `dist/` |
+| `npm run preview` | Serves the production build locally |
+
+## Deployment
+
+Netlify builds the GitHub repository’s `main` branch with `npm run build` and publishes `dist/`.
